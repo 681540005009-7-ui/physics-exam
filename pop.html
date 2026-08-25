@@ -1,0 +1,1106 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ข้อสอบวัดผลสัมฤทธิ์กลางภาค วิชาฟิสิกส์ </title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- MathJax CDN for LaTeX rendering -->
+    <script>
+        MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            },
+            svg: {
+                fontCache: 'global'
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap');
+        body {
+            font-family: 'Sarabun', sans-serif;
+            background-color: #f8fafc;
+            color: #1e293b;
+        }
+        @media print {
+            .no-print { display: none !important; }
+            .print-break { page-break-before: always; }
+            body { background-color: #ffffff; color: #000000; }
+            .shadow-md, .shadow-lg { box-shadow: none !important; }
+            .border { border-color: #cbd5e1 !important; }
+        }
+        .svg-container {
+            background-color: #f1f5f9;
+            border-radius: 0.5rem;
+            padding: 0.75rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+    </style>
+</head>
+<body class="min-h-screen pb-12">
+
+    <!-- Header Bar -->
+    <header class="bg-indigo-900 text-white shadow-lg sticky top-0 z-50 no-print">
+        <div class="max-w-7xl mx-auto px-4 py-4 flex flex-wrap justify-between items-center gap-4">
+            <div>
+                <h1 class="text-xl md:text-2xl font-bold flex items-center gap-2">
+                    <svg class="w-7 h-7 text-yellow-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path></svg>
+                    ข้อสอบวิชาฟิสิกส์ 
+                </h1>
+                <p class="text-xs md:text-sm text-indigo-200">ครอบคลุม 3 หมวดบทเรียน | ปรนัย 30 ข้อ & อัตนัย 15 ข้อ</p>
+            </div>
+            
+            <div class="flex items-center gap-3">
+                <div class="bg-indigo-800 px-3 py-1.5 rounded-lg border border-indigo-700 text-sm">
+                    คะแนนส่วนเลือกตอบ: <span id="score-display" class="font-bold text-yellow-300">0</span> / 30
+                </div>
+                <button onclick="window.print()" class="bg-amber-500 hover:bg-amber-600 text-slate-900 font-semibold px-4 py-1.5 rounded-lg text-sm transition shadow flex items-center gap-1">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path></svg>
+                    พิมพ์ข้อสอบ (PDF)
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <div class="max-w-7xl mx-auto px-4 mt-6 no-print">
+        <div class="flex border-b border-gray-300 gap-2 overflow-x-auto">
+            <button onclick="switchTab('part1')" id="tab-part1" class="tab-btn py-2 px-6 font-semibold border-b-2 border-indigo-600 text-indigo-600 whitespace-nowrap">
+                ตอนที่ 1: ปรนัย (30 ข้อ)
+            </button>
+            <button onclick="switchTab('part2')" id="tab-part2" class="tab-btn py-2 px-6 font-semibold border-b-2 border-transparent text-gray-500 hover:text-indigo-600 whitespace-nowrap">
+                ตอนที่ 2: อัตนัยแสดงวิธีทำ (15 ข้อ)
+            </button>
+        </div>
+    </div>
+
+    <!-- Container Content -->
+    <main class="max-w-7xl mx-auto px-4 mt-6">
+
+        <!-- Header Info Card (Printable) -->
+        <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 mb-6">
+            <div class="border-b-2 border-slate-800 pb-4 mb-4 text-center">
+                <h2 class="text-2xl font-bold text-slate-900">ข้อสอบวัดผลสัมฤทธิ์กลางภาค วิชาฟิสิกส์ </h2>
+                <p class="text-sm text-slate-600"> เวลาทำข้อสอบ 120 นาที</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+                <div><strong>โสดนะครับ</strong> </div>
+                <div><strong></strong></div>
+                <div><strong></strong>  <strong></strong> </div>
+            </div>
+        </div>
+
+        <!-- ========================================== -->
+        <!-- PART 1: MULTIPLE CHOICE (30 QUESTIONS) -->
+        <!-- ========================================== -->
+        <div id="part1-content" class="tab-content space-y-8">
+            <div class="bg-indigo-50 border-l-4 border-indigo-600 p-4 rounded-r-lg mb-4 text-indigo-900 text-sm">
+                <strong>คำชี้แจง ตอนที่ 1:</strong> ข้อสอบแบบเลือกตอบ (ปรนัย) มีทั้งหมด 30 ข้อ (ข้อละ 0.5 คะแนน รวม 15 คะแนน) เลือกคำตอบที่ถูกต้องที่สุดเพียงข้อเดียว
+            </div>
+
+            <!-- MC CONTAINER GENERATED BY JS -->
+            <div id="mc-questions-container" class="space-y-6"></div>
+        </div>
+
+
+        <!-- ========================================== -->
+        <!-- PART 2: ESSAY / SHOW WORK (15 QUESTIONS) -->
+        <!-- ========================================== -->
+        <div id="part2-content" class="tab-content space-y-8 hidden">
+            <div class="bg-amber-50 border-l-4 border-amber-500 p-4 rounded-r-lg mb-4 text-amber-900 text-sm">
+                <strong>คำชี้แจง ตอนที่ 2:</strong> ข้อสอบแบบอัตนัย (แสดงวิธีทำอย่างละเอียด) มีทั้งหมด 15 ข้อ (ข้อละ 1 คะแนน รวม 15 คะแนน)
+            </div>
+
+            <!-- ESSAY CONTAINER GENERATED BY JS -->
+            <div id="essay-questions-container" class="space-y-6"></div>
+        </div>
+
+    </main>
+
+    <!-- Script Data & Logic -->
+    <script>
+        // DATA FOR MULTIPLE CHOICE QUESTIONS WITH SVG DIAGRAMS
+        const mcQuestions = [
+            // Chapter 1: Vectors & Kinematics (1-10)
+            {
+                num: 1,
+                chapter: "หมวดที่ 1: เวกเตอร์และการเคลื่อนที่ของอนุภาค",
+                question: "เวกเตอร์ $\\vec{A}$ มีขนาด 10 หน่วย ทำมุม $37^\\circ$ กับแกน $+X$ องค์ประกอบของเวกเตอร์ในแนวแกน $X$ ($A_x$) และแกน $Y$ ($A_y$) มีค่าเท่าใด (กำหนด $\\cos 37^\\circ = 0.8, \\sin 37^\\circ = 0.6$)",
+                options: [
+                    "A_x = 6, A_y = 8",
+                    "A_x = 8, A_y = 6",
+                    "A_x = 10, A_y = 6",
+                    "A_x = 8, A_y = 10"
+                ],
+                correct: 1,
+                explanation: "$A_x = A \\cos 37^\\circ = 10(0.8) = 8$ หน่วย และ $A_y = A \\sin 37^\\circ = 10(0.6) = 6$ หน่วย",
+                svg: `<svg viewBox="0 0 240 160" class="w-64 h-40">
+                    <line x-axis x1="30" y1="130" x2="210" y2="130" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+                    <line y-axis x1="40" y1="140" x2="40" y2="20" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+                    <line vector x1="40" y1="130" x2="160" y2="40" stroke="#2563eb" stroke-width="3" marker-end="url(#arrow-blue)"/>
+                    <line dashed-x x1="160" y1="40" x2="160" y2="130" stroke="#94a3b8" stroke-dasharray="4"/>
+                    <line dashed-y x1="40" y1="40" x2="160" y2="40" stroke="#94a3b8" stroke-dasharray="4"/>
+                    <text x="170" y="145" fill="#64748b" font-size="12">+X</text>
+                    <text x="25" y="25" fill="#64748b" font-size="12">+Y</text>
+                    <text x="100" y="75" fill="#2563eb" font-weight="bold" font-size="13">A = 10</text>
+                    <path d="M 70 130 A 30 30 0 0 0 64 112" fill="none" stroke="#ea580c" stroke-width="2"/>
+                    <text x="75" y="122" fill="#ea580c" font-size="11">37°</text>
+                    <text x="95" y="145" fill="#059669" font-weight="bold" font-size="12">Ax = 8</text>
+                    <text x="5" y="90" fill="#059669" font-weight="bold" font-size="12">Ay = 6</text>
+                    <defs>
+                        <marker id="arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b"/></marker>
+                        <marker id="arrow-blue" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#2563eb"/></marker>
+                    </defs>
+                </svg>`
+            },
+            {
+                num: 2,
+                chapter: "หมวดที่ 1: เวกเตอร์และการเคลื่อนที่ของอนุภาค",
+                question: "ให้เวกเตอร์ $\\vec{A} = 3\\hat{i} + 4\\hat{j}$ และ $\\vec{B} = 2\\hat{i} - 7\\hat{j}$ จงหาเวกเตอร์ลัพธ์ $\\vec{C} = \\vec{A} + \\vec{B}$",
+                options: [
+                    "5i - 3j",
+                    "1i + 11j",
+                    "5i + 3j",
+                    "6i - 28j"
+                ],
+                correct: 0,
+                explanation: "$\\vec{C} = (3+2)\\hat{i} + (4-7)\\hat{j} = 5\\hat{i} - 3\\hat{j}$",
+                svg: `<svg viewBox="0 0 240 160" class="w-64 h-40">
+                    <grid path lines.../>
+                    <line x1="20" y1="80" x2="220" y2="80" stroke="#cbd5e1" stroke-width="1"/>
+                    <line x1="60" y1="20" x2="60" y2="140" stroke="#cbd5e1" stroke-width="1"/>
+                    <!-- Vector A -->
+                    <line x1="60" y1="80" x2="120" y2="40" stroke="#2563eb" stroke-width="2.5" marker-end="url(#arrow-blue)"/>
+                    <text x="80" y="50" fill="#2563eb" font-size="11" font-weight="bold">A (3,4)</text>
+                    <!-- Vector B from tip of A -->
+                    <line x1="120" y1="40" x2="160" y2="110" stroke="#dc2626" stroke-width="2.5" marker-end="url(#arrow-red)"/>
+                    <text x="145" y="70" fill="#dc2626" font-size="11" font-weight="bold">B (2,-7)</text>
+                    <!-- Resultant C -->
+                    <line x1="60" y1="80" x2="160" y2="110" stroke="#059669" stroke-width="3" stroke-dasharray="3" marker-end="url(#arrow-green)"/>
+                    <text x="90" y="110" fill="#059669" font-size="12" font-weight="bold">C = 5i - 3j</text>
+                    <defs>
+                        <marker id="arrow-red" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#dc2626"/></marker>
+                        <marker id="arrow-green" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#059669"/></marker>
+                    </defs>
+                </svg>`
+            },
+            {
+                num: 3,
+                chapter: "หมวดที่ 1: เวกเตอร์และการเคลื่อนที่ของอนุภาค",
+                question: "จากข้อ 2 ขนาดของเวกเตอร์ลัพธ์ $|\\vec{C}|$ มีค่าเท่ากับกี่หน่วย",
+                options: [
+                  "16 หน่วย",
+                  "$\\sqrt{25}$ หน่วย",  // บรรทัด 199 (ใส่ $ หน้า \\ และหลัง } )
+                  "$\\sqrt{34}$ หน่วย",  // บรรทัด 200
+                  "$\\sqrt{58}$ หน่วย"   // บรรทัด 201
+                ],
+                correct: 2,
+                explanation: "$|\\vec{C}| = \\sqrt{5^2 + (-3)^2} = \\sqrt{25 + 9} = \\sqrt{34}$ หน่วย",
+                svg: `<svg viewBox="0 0 200 140" class="w-56 h-36">
+                    <polygon points="40,110 160,110 160,40" fill="#f0fdf4" stroke="#059669" stroke-width="2"/>
+                    <text x="95" y="128" fill="#475569" font-size="12" font-weight="bold">5</text>
+                    <text x="168" y="80" fill="#475569" font-size="12" font-weight="bold">3</text>
+                    <text x="80" y="65" fill="#059669" font-size="13" font-weight="bold">|C| = √34</text>
+                </svg>`
+            },
+            {
+                num: 4,
+                chapter: "หมวดที่ 1: เวกเตอร์และการเคลื่อนที่ของอนุภาค",
+                question: "วัตถุเคลื่อนที่ในแนวตรงด้วยอัตราเร็วคงตัว $15\\text{ m/s}$ เป็นเวลา $12\\text{ วินาที}$ การกระจัดที่วัตถุเคลื่อนที่ได้เท่ากับกี่เมตร",
+                options: [
+                    "120 m",
+                    "150 m",
+                    "180 m",
+                    "240 m"
+                ],
+                correct: 2,
+                explanation: "$s = v \\times t = 15 \\times 12 = 180\\text{ m}$",
+                svg: `<svg viewBox="0 0 240 120" class="w-64 h-32">
+                    <line x1="20" y1="90" x2="220" y2="90" stroke="#94a3b8" stroke-width="3"/>
+                    <rect x="30" y="60" width="40" height="25" rx="4" fill="#3b82f6"/>
+                    <circle cx="40" cy="88" r="5" fill="#1e293b"/>
+                    <circle cx="60" cy="88" r="5" fill="#1e293b"/>
+                    <path d="M 80 72 L 120 72" stroke="#2563eb" stroke-width="2" marker-end="url(#arrow-blue)"/>
+                    <text x="85" y="62" fill="#2563eb" font-size="11" font-weight="bold">v = 15 m/s</text>
+                    <line x1="30" y1="105" x2="210" y2="105" stroke="#ea580c" stroke-width="1.5" stroke-dasharray="3"/>
+                    <text x="100" y="118" fill="#ea580c" font-size="11" font-weight="bold">s = ? (t = 12 s)</text>
+                </svg>`
+            },
+            {
+                num: 5,
+                chapter: "หมวดที่ 1: เวกเตอร์และการเคลื่อนที่ของอนุภาค",
+                question: "รถยนต์ออกตัวจากจุดหยุดนิ่งด้วยความเร่งคงตัว $3\\text{ m/s}^2$ เมื่อเวลาผ่านไป $6\\text{ วินาที}$ รถยนต์มีความเร็วเท่าใด",
+                options: [
+                    "9 m/s",
+                    "18 m/s",
+                    "27 m/s",
+                    "54 m/s"
+                ],
+                correct: 1,
+                explanation: "$v = u + at = 0 + (3)(6) = 18\\text{ m/s}$",
+                svg: `<svg viewBox="0 0 240 120" class="w-64 h-32">
+                    <line x1="20" y1="90" x2="220" y2="90" stroke="#94a3b8" stroke-width="2"/>
+                    <rect x="30" y="65" width="35" height="20" fill="#f59e0b" rx="3"/>
+                    <text x="32" y="55" fill="#475569" font-size="10">u = 0</text>
+                    <line x1="75" y1="75" x2="105" y2="75" stroke="#dc2626" stroke-width="2" marker-end="url(#arrow-red)"/>
+                    <text x="75" y="65" fill="#dc2626" font-size="10" font-weight="bold">a = 3 m/s²</text>
+                    <rect x="160" y="65" width="35" height="20" fill="#10b981" rx="3"/>
+                    <text x="162" y="55" fill="#059669" font-size="11" font-weight="bold">v = ? (t = 6s)</text>
+                </svg>`
+            },
+            {
+                num: 6,
+                chapter: "หมวดที่ 1: เวกเตอร์และการเคลื่อนที่ของอนุภาค",
+                question: "วัตถุถูกปล่อยให้ตกแบบเสรีจากที่สูง ระยะทางที่วัตถุเคลื่อนที่ได้ในเวลา $4\\text{ วินาที}$ แรกเท่ากับกี่เมตร ($g = 10\\text{ m/s}^2$)",
+                options: [
+                    "40 m",
+                    "80 m",
+                    "120 m",
+                    "160 m"
+                ],
+                correct: 1,
+                explanation: "$s = ut + \\frac{1}{2}gt^2 = 0 + \\frac{1}{2}(10)(4^2) = 80\\text{ m}$",
+                svg: `<svg viewBox="0 0 200 160" class="w-56 h-40">
+                    <line x1="60" y1="20" x2="60" y2="140" stroke="#94a3b8" stroke-dasharray="3"/>
+                    <circle cx="60" cy="25" r="8" fill="#ef4444"/>
+                    <text x="80" y="28" fill="#475569" font-size="11">u = 0, t = 0s</text>
+                    <circle cx="60" cy="120" r="8" fill="#ef4444"/>
+                    <text x="80" y="125" fill="#059669" font-size="11" font-weight="bold">t = 4s (s = 80m)</text>
+                    <line x1="120" y1="50" x2="120" y2="90" stroke="#dc2626" stroke-width="2" marker-end="url(#arrow-red)"/>
+                    <text x="130" y="75" fill="#dc2626" font-size="11" font-weight="bold">g = 10 m/s²</text>
+                </svg>`
+            },
+            {
+                num: 7,
+                chapter: "หมวดที่ 1: เวกเตอร์และการเคลื่อนที่ของอนุภาค",
+                question: "วัตถุหนึ่งเคลื่อนที่ด้วยความเร็ว $v = 20\\text{ m/s}$ คงตัวเป็นเวลา $5\\text{ วินาที}$ ความเร่งเฉลี่ย ($a$) ของวัตถุในช่วงเวลานี้คือข้อใด",
+                options: [
+                    "0 m/s²",
+                    "4 m/s²",
+                    "20 m/s²",
+                    "100 m/s²"
+                ],
+                correct: 0,
+                explanation: "เมื่อความเร็วคงตัว $\\Delta v = 0$ ดังนั้นความเร่ง $a = \\frac{\\Delta v}{\\Delta t} = 0\\text{ m/s}^2$",
+                svg: `<svg viewBox="0 0 220 120" class="w-60 h-32">
+                    <line x1="30" y1="100" x2="200" y2="100" stroke="#64748b" stroke-width="2"/>
+                    <line x1="30" y1="100" x2="30" y2="20" stroke="#64748b" stroke-width="2"/>
+                    <line x1="30" y1="40" x2="180" y2="40" stroke="#2563eb" stroke-width="3"/>
+                    <text x="10" y="45" fill="#2563eb" font-size="11" font-weight="bold">20</text>
+                    <text x="5" y="20" fill="#64748b" font-size="10">v(m/s)</text>
+                    <text x="195" y="115" fill="#64748b" font-size="10">t(s)</text>
+                    <text x="80" y="30" fill="#2563eb" font-size="11">ความเร็วคงตัว (a = 0)</text>
+                </svg>`
+            },
+            {
+                num: 8,
+                chapter: "หมวดที่ 1: เวกเตอร์และการเคลื่อนที่ของอนุภาค",
+                question: "ขว้างลูกบอลออกไปในแนวระดับด้วยความเร็ว $u = 20\\text{ m/s}$ จากหน้าผาซึ่งสูง $45\\text{ m}$ เวลาที่ลูกบอลใช้เดินทางถึงพื้นดินเท่ากับกี่วินาที ($g = 10\\text{ m/s}^2$)",
+                options: [
+                    "2 s",
+                    "3 s",
+                    "4.5 s",
+                    "9 s"
+                ],
+                correct: 1,
+                explanation: "พิจารณาแนวตั้ง: $s_y = \\frac{1}{2}gt^2 \\Rightarrow 45 = 5t^2 \\Rightarrow t^2 = 9 \\Rightarrow t = 3\\text{ s}$",
+                svg: `<svg viewBox="0 0 240 160" class="w-64 h-40">
+                    <path d="M 20 50 L 70 50 L 70 140 L 220 140" stroke="#475569" stroke-width="2" fill="#e2e8f0"/>
+                    <circle cx="70" cy="45" r="6" fill="#ea580c"/>
+                    <line x1="70" y1="45" x2="110" y2="45" stroke="#2563eb" stroke-width="2" marker-end="url(#arrow-blue)"/>
+                    <text x="105" y="38" fill="#2563eb" font-size="10" font-weight="bold">ux = 20 m/s</text>
+                    <path d="M 70 45 Q 140 45 180 140" stroke="#ea580c" stroke-width="2" stroke-dasharray="4" fill="none"/>
+                    <line x1="40" y1="50" x2="40" y2="140" stroke="#059669" stroke-width="1.5"/>
+                    <text x="10" y="100" fill="#059669" font-size="11" font-weight="bold">h = 45m</text>
+                </svg>`
+            },
+            {
+                num: 9,
+                chapter: "หมวดที่ 1: เวกเตอร์และการเคลื่อนที่ของอนุภาค",
+                question: "จากข้อ 8 ระยะตกในแนวระดับ ($s_x$) จากฐานหน้าผามีค่ากี่เมตร",
+                options: [
+                    "40 m",
+                    "60 m",
+                    "90 m",
+                    "135 m"
+                ],
+                correct: 1,
+                explanation: "$s_x = u_x \\times t = 20 \\times 3 = 60\\text{ m}$",
+                svg: `<svg viewBox="0 0 240 140" class="w-64 h-36">
+                    <path d="M 20 30 L 70 30 L 70 110 L 220 110" stroke="#475569" stroke-width="2" fill="#e2e8f0"/>
+                    <path d="M 70 30 Q 130 30 170 110" stroke="#ea580c" stroke-width="2" stroke-dasharray="3" fill="none"/>
+                    <line x1="70" y1="125" x2="170" y2="125" stroke="#2563eb" stroke-width="2"/>
+                    <text x="105" y="138" fill="#2563eb" font-size="11" font-weight="bold">Sx = ? (60m)</text>
+                </svg>`
+            },
+            {
+                num: 10,
+                chapter: "หมวดที่ 1: เวกเตอร์และการเคลื่อนที่ของอนุภาค",
+                question: "โยนก้อนหินขึ้นในแนวดิ่งด้วยความเร็วต้น $30\\text{ m/s}$ ก้อนหินจะขึ้นไปได้สูงสุดกี่เมตรจากจุดโยน ($g = 10\\text{ m/s}^2$)",
+                options: [
+                    "30 m",
+                    "45 m",
+                    "60 m",
+                    "90 m"
+                ],
+                correct: 1,
+                explanation: "$v^2 = u^2 - 2gs \\Rightarrow 0 = 30^2 - 2(10)s \\Rightarrow 20s = 900 \\Rightarrow s = 45\\text{ m}$",
+                svg: `<svg viewBox="0 0 200 160" class="w-56 h-40">
+                    <line x1="30" y1="140" x2="170" y2="140" stroke="#64748b" stroke-width="2"/>
+                    <line x1="80" y1="135" x2="80" y2="35" stroke="#ea580c" stroke-width="2" stroke-dasharray="3" marker-end="url(#arrow-red)"/>
+                    <circle cx="80" cy="135" r="7" fill="#ea580c"/>
+                    <text x="95" y="130" fill="#2563eb" font-size="11" font-weight="bold">u = 30 m/s</text>
+                    <text x="95" y="40" fill="#059669" font-size="11" font-weight="bold">v = 0 (h max)</text>
+                </svg>`
+            },
+
+            // Chapter 2: Momentum, Work & Energy (11-20)
+            {
+                num: 11,
+                chapter: "หมวดที่ 2: โมเมนตัม งาน และพลังงาน",
+                question: "วัตถุมวล $5\\text{ kg}$ เคลื่อนที่ด้วยความเร็ว $8\\text{ m/s}$ จะมีโมเมนตัมเท่าใด",
+                options: [
+                    "1.6 kg·m/s",
+                    "13 kg·m/s",
+                    "40 kg·m/s",
+                    "160 kg·m/s"
+                ],
+                correct: 2,
+                explanation: "$P = mv = 5 \\times 8 = 40\\text{ kg}\\cdot\\text{m/s}$",
+                svg: `<svg viewBox="0 0 220 120" class="w-60 h-32">
+                    <rect x="40" y="45" width="50" height="35" rx="5" fill="#3b82f6"/>
+                    <text x="52" y="67" fill="#ffffff" font-weight="bold" font-size="12">5 kg</text>
+                    <line x1="100" y1="62" x2="160" y2="62" stroke="#2563eb" stroke-width="3" marker-end="url(#arrow-blue)"/>
+                    <text x="105" y="52" fill="#2563eb" font-size="11" font-weight="bold">v = 8 m/s</text>
+                </svg>`
+            },
+            {
+                num: 12,
+                chapter: "หมวดที่ 2: โมเมนตัม งาน และพลังงาน",
+                question: "ออกแรง $50\\text{ N}$ กระทำต่อวัตถุเป็นเวลา $0.4\\text{ s}$ ขนาดของการดลที่วัตถุได้รับเท่ากับเท่าใด",
+                options: [
+                    "10 N·s",
+                    "20 N·s",
+                    "125 N·s",
+                    "200 N·s"
+                ],
+                correct: 1,
+                explanation: "การดล $J = F \\Delta t = 50 \\times 0.4 = 20\\text{ N}\\cdot\\text{s}$",
+                svg: `<svg viewBox="0 0 220 120" class="w-60 h-32">
+                    <rect x="90" y="45" width="45" height="35" rx="4" fill="#64748b"/>
+                    <line x1="20" y1="62" x2="80" y2="62" stroke="#dc2626" stroke-width="3.5" marker-end="url(#arrow-red)"/>
+                    <text x="25" y="52" fill="#dc2626" font-weight="bold" font-size="12">F = 50 N</text>
+                    <text x="80" y="100" fill="#475569" font-size="11">เวลา Δt = 0.4 s</text>
+                </svg>`
+            },
+            {
+                num: 13,
+                chapter: "หมวดที่ 2: โมเมนตัม งาน และพลังงาน",
+                question: "ออกแรง $100\\text{ N}$ ดึงกล่องให้เคลื่อนที่ไปตามแนวระดับได้ระยะทาง $5\\text{ m}$ โดยแรงทำมุม $60^\\circ$ กับแนวการเคลื่อนที่ งานของแรงนี้เท่ากับกี่จูล ($\\cos 60^\\circ = 0.5$)",
+                options: [
+                    "125 J",
+                    "250 J",
+                    "433 J",
+                    "500 J"
+                ],
+                correct: 1,
+                explanation: "$W = Fs \\cos \\theta = 100 \\times 5 \\times \\cos 60^\\circ = 500 \\times 0.5 = 250\\text{ J}$",
+                svg: `<svg viewBox="0 0 240 140" class="w-64 h-36">
+                    <line x1="20" y1="100" x2="220" y2="100" stroke="#94a3b8" stroke-width="2"/>
+                    <rect x="40" y="60" width="50" height="40" fill="#3b82f6" rx="4"/>
+                    <line x1="90" y1="80" x2="160" y2="30" stroke="#dc2626" stroke-width="3" marker-end="url(#arrow-red)"/>
+                    <text x="140" y="25" fill="#dc2626" font-weight="bold" font-size="11">F = 100 N</text>
+                    <path d="M 120 80 A 30 30 0 0 0 115 60" fill="none" stroke="#ea580c" stroke-width="1.5"/>
+                    <text x="125" y="73" fill="#ea580c" font-size="10">60°</text>
+                    <line x1="40" y1="115" x2="180" y2="115" stroke="#059669" stroke-width="2" stroke-dasharray="3"/>
+                    <text x="100" y="130" fill="#059669" font-weight="bold" font-size="11">s = 5 m</text>
+                </svg>`
+            },
+            {
+                num: 14,
+                chapter: "หมวดที่ 2: โมเมนตัม งาน และพลังงาน",
+                question: "แรงเสียดทานขนาด $15\\text{ N}$ ต้านการเคลื่อนที่ของกล่องเป็นระยะทาง $4\\text{ m}$ งานเนื่องจากแรงเสียดทานมีค่าเท่าใด",
+                options: [
+                    "60 J",
+                    "-60 J",
+                    "3.75 J",
+                    "-3.75 J"
+                ],
+                correct: 1,
+                explanation: "แรงเสียดทานมีทิศตรงข้ามการเคลื่อนที่: $W_f = -f s = -15 \\times 4 = -60\\text{ J}$",
+                svg: `<svg viewBox="0 0 220 120" class="w-60 h-32">
+                    <line x1="20" y1="90" x2="200" y2="90" stroke="#64748b" stroke-width="2"/>
+                    <rect x="80" y="55" width="45" height="35" fill="#f59e0b" rx="3"/>
+                    <line x1="80" y1="75" x2="30" y2="75" stroke="#dc2626" stroke-width="3" marker-end="url(#arrow-red)"/>
+                    <text x="25" y="65" fill="#dc2626" font-weight="bold" font-size="11">f = 15 N</text>
+                    <line x1="125" y1="75" x2="175" y2="75" stroke="#2563eb" stroke-dasharray="3" stroke-width="2" marker-end="url(#arrow-blue)"/>
+                    <text x="135" y="65" fill="#2563eb" font-size="11">ทิศการเคลื่อนที่</text>
+                </svg>`
+            },
+            {
+                num: 15,
+                chapter: "หมวดที่ 2: โมเมนตัม งาน และพลังงาน",
+                question: "วัตถุมวล $3\\text{ kg}$ อยู่สูงจากพื้นดิน $6\\text{ m}$ จะมีพลังงานศักย์โน้มถ่วงกี่จูล ($g = 10\\text{ m/s}^2$)",
+                options: [
+                    "18 J",
+                    "90 J",
+                    "180 J",
+                    "360 J"
+                ],
+                correct: 2,
+                explanation: "$E_p = mgh = 3 \\times 10 \\times 6 = 180\\text{ J}$",
+                svg: `<svg viewBox="0 0 200 150" class="w-56 h-36">
+                    <line x1="20" y1="130" x2="180" y2="130" stroke="#64748b" stroke-width="3"/>
+                    <rect x="80" y="30" width="40" height="30" rx="4" fill="#ef4444"/>
+                    <text x="90" y="50" fill="#fff" font-weight="bold" font-size="11">3 kg</text>
+                    <line x1="140" y1="30" x2="140" y2="130" stroke="#059669" stroke-dasharray="3" stroke-width="2"/>
+                    <text x="148" y="85" fill="#059669" font-weight="bold" font-size="11">h = 6 m</text>
+                </svg>`
+            },
+            {
+                num: 16,
+                chapter: "หมวดที่ 2: โมเมนตัม งาน และพลังงาน",
+                question: "วัตถุมวล $2\\text{ kg}$ มีพลังงานจลน์ $100\\text{ J}$ วัตถุนี้เคลื่อนที่ด้วยอัตราเร็วเท่าใด",
+                options: [
+                    "5 m/s",
+                    "10 m/s",
+                    "25 m/s",
+                    "50 m/s"
+                ],
+                correct: 1,
+                explanation: "$E_k = \\frac{1}{2}mv^2 \\Rightarrow 100 = \\frac{1}{2}(2)v^2 \\Rightarrow v^2 = 100 \\Rightarrow v = 10\\text{ m/s}$",
+                svg: `<svg viewBox="0 0 220 120" class="w-60 h-32">
+                    <circle cx="60" cy="60" r="22" fill="#10b981"/>
+                    <text x="48" y="65" fill="#fff" font-weight="bold" font-size="11">2 kg</text>
+                    <line x1="82" y1="60" x2="150" y2="60" stroke="#059669" stroke-width="3" marker-end="url(#arrow-green)"/>
+                    <text x="90" y="50" fill="#059669" font-size="11" font-weight="bold">Ek = 100 J</text>
+                </svg>`
+            },
+            {
+                num: 17,
+                chapter: "หมวดที่ 2: โมเมนตัม งาน และพลังงาน",
+                question: "แรงลัพธ์ $F$ กระทำต่อวัตถุมวล $4\\text{ kg}$ ทำให้ความเร็วเปลี่ยนจาก $2\\text{ m/s}$ เป็น $6\\text{ m/s}$ งานของแรงลัพธ์เท่ากับกี่จูล",
+                options: [
+                    "16 J",
+                    "32 J",
+                    "64 J",
+                    "72 J"
+                ],
+                correct: 2,
+                explanation: "$W = \\Delta E_k = \\frac{1}{2}m(v^2 - u^2) = \\frac{1}{2}(4)(6^2 - 2^2) = 2(36 - 4) = 64\\text{ J}$",
+                svg: `<svg viewBox="0 0 240 120" class="w-64 h-32">
+                    <rect x="30" y="50" width="40" height="30" fill="#64748b" rx="3"/>
+                    <text x="35" y="40" fill="#2563eb" font-size="10">u = 2 m/s</text>
+                    <line x1="80" y1="65" x2="130" y2="65" stroke="#dc2626" stroke-width="3" marker-end="url(#arrow-red)"/>
+                    <text x="95" y="55" fill="#dc2626" font-weight="bold" font-size="11">W = ?</text>
+                    <rect x="150" y="50" width="40" height="30" fill="#64748b" rx="3"/>
+                    <text x="155" y="40" fill="#059669" font-size="10">v = 6 m/s</text>
+                </svg>`
+            },
+            {
+                num: 18,
+                chapter: "หมวดที่ 2: โมเมนตัม งาน และพลังงาน",
+                question: "มอเตอร์เครื่องหนึ่งทำงานได้งาน $12,000\\text{ J}$ ในเวลา $2\\text{ นาที}$ กำลังของมอเตอร์นี้เท่ากับกี่วัตต์",
+                options: [
+                    "100 W",
+                    "600 W",
+                    "6,000 W",
+                    "24,000 W"
+                ],
+                correct: 0,
+                explanation: "$t = 2\\text{ min} = 120\\text{ s} \\Rightarrow P = \\frac{W}{t} = \\frac{12,000}{120} = 100\\text{ W}$",
+                svg: `<svg viewBox="0 0 200 130" class="w-56 h-36">
+                    <rect x="60" y="30" width="80" height="50" fill="#334155" rx="6"/>
+                    <text x="75" y="60" fill="#f59e0b" font-weight="bold" font-size="13">MOTOR</text>
+                    <text x="50" y="105" fill="#475569" font-size="11">W = 12,000 J | t = 120 s</text>
+                </svg>`
+            },
+            {
+                num: 19,
+                chapter: "หมวดที่ 2: โมเมนตัม งาน และพลังงาน",
+                question: "มวล $m_1 = 2\\text{ kg}$ ความเร็ว $6\\text{ m/s}$ ชนแบบยืดหยุ่นทางเดียวกับมวล $m_2 = 4\\text{ kg}$ ซึ่งหยุดนิ่ง ถ้าหลังชนมวล $m_1$ เคลื่อนที่กลับทางเดิมด้วยความเร็ว $-2\\text{ m/s}$ ความเร็วหลังชนของมวล $m_2$ คือข้อใด",
+                options: [
+                    "2 m/s",
+                    "4 m/s",
+                    "6 m/s",
+                    "8 m/s"
+                ],
+                correct: 1,
+                explanation: "$m_1 u_1 + m_2 u_2 = m_1 v_1 + m_2 v_2 \\Rightarrow 2(6) + 0 = 2(-2) + 4 v_2 \\Rightarrow 12 = -4 + 4 v_2 \\Rightarrow v_2 = 4\\text{ m/s}$",
+                svg: `<svg viewBox="0 0 240 130" class="w-64 h-36">
+                    <!-- Before Collision -->
+                    <circle cx="40" cy="50" r="14" fill="#3b82f6"/>
+                    <text x="32" y="54" fill="#fff" font-size="10">2kg</text>
+                    <line x1="56" y1="50" x2="85" y2="50" stroke="#2563eb" stroke-width="2" marker-end="url(#arrow-blue)"/>
+                    <circle cx="120" cy="50" r="18" fill="#64748b"/>
+                    <text x="110" y="54" fill="#fff" font-size="10">4kg (นิ่ง)</text>
+                </svg>`
+            },
+            {
+                num: 20,
+                chapter: "หมวดที่ 2: โมเมนตัม งาน และพลังงาน",
+                question: "วัตถุ A มวล $1\\text{ kg}$ ความเร็ว $10\\text{ m/s}$ ชนกับวัตถุ B มวล $1\\text{ kg}$ ที่หยุดนิ่ง แล้วติดกันไป พลังงานจลน์รวมหลังการชนสูญเสียไปกี่จูล",
+                options: [
+                    "0 J",
+                    "25 J",
+                    "50 J",
+                    "75 J"
+                ],
+                correct: 1,
+                explanation: "$E_{k1} = \\frac{1}{2}(1)(10^2) = 50\\text{ J}$, หลังชน $v = 5\\text{ m/s} \\Rightarrow E_{k2} = \\frac{1}{2}(2)(5^2) = 25\\text{ J}$ ดังนั้นสูญเสีย $25\\text{ J}$",
+                svg: `<svg viewBox="0 0 240 120" class="w-64 h-32">
+                    <rect x="130" y="45" width="60" height="30" fill="#ef4444" rx="4"/>
+                    <text x="140" y="65" fill="#fff" font-weight="bold" font-size="11">A + B ติดกัน</text>
+                </svg>`
+            },
+
+            // Chapter 3: Rigid Body Dynamics & Equilibrium (21-30)
+            {
+                num: 21,
+                chapter: "หมวดที่ 3: กลศาสตร์ของระบบอนุภาคและวัตถุแข็งเกร็ง",
+                question: "มวล $2\\text{ kg}$ อยู่ที่ $x = 1\\text{ m}$ และมวล $3\\text{ kg}$ อยู่ที่ $x = 6\\text{ m}$ จุดศูนย์กลางมวล ($X_{cm}$) อยู่ที่ตำแหน่งใดบนแกน X",
+                options: [
+                    "x = 3.0 m",
+                    "x = 3.5 m",
+                    "x = 4.0 m",
+                    "x = 4.5 m"
+                ],
+                correct: 2,
+                explanation: "$X_{cm} = \\frac{m_1 x_1 + m_2 x_2}{m_1 + m_2} = \\frac{2(1) + 3(6)}{2 + 3} = \\frac{20}{5} = 4.0\\text{ m}$",
+                svg: `<svg viewBox="0 0 240 120" class="w-64 h-32">
+                    <line x1="20" y1="70" x2="220" y2="70" stroke="#64748b" stroke-width="2"/>
+                    <circle cx="50" cy="70" r="10" fill="#3b82f6"/>
+                    <text x="43" y="50" fill="#3b82f6" font-size="10" font-weight="bold">2kg (x=1)</text>
+                    <circle cx="190" cy="70" r="14" fill="#ef4444"/>
+                    <text x="175" y="45" fill="#ef4444" font-size="10" font-weight="bold">3kg (x=6)</text>
+                    <!-- CM Pin -->
+                    <polygon points="134,70 140,50 128,50" fill="#059669"/>
+                    <text x="115" y="40" fill="#059669" font-size="11" font-weight="bold">Xcm = 4.0 m</text>
+                </svg>`
+            },
+            {
+                num: 22,
+                chapter: "หมวดที่ 3: กลศาสตร์ของระบบอนุภาคและวัตถุแข็งเกร็ง",
+                question: "มุมขนาด $120^\\circ$ คิดเป็นมุมกี่เรเดียน (rad)",
+                options: [
+                    "π / 3 rad",
+                    "2π / 3 rad",
+                    "3π / 4 rad",
+                    "4π / 3 rad"
+                ],
+                correct: 1,
+                explanation: "$\\text{rad} = 120^\\circ \\times \\frac{\\pi}{180^\\circ} = \\frac{2\\pi}{3}\\text{ rad}$",
+                svg: `<svg viewBox="0 0 180 140" class="w-48 h-36">
+                    <circle cx="90" cy="70" r="45" fill="none" stroke="#cbd5e1" stroke-width="2"/>
+                    <line x1="90" y1="70" x2="135" y2="70" stroke="#64748b" stroke-width="2"/>
+                    <line x1="90" y1="70" x2="67" y2="31" stroke="#2563eb" stroke-width="2.5"/>
+                    <path d="M 115 70 A 25 25 0 0 0 78 48" fill="none" stroke="#ea580c" stroke-width="2"/>
+                    <text x="95" y="50" fill="#ea580c" font-size="11" font-weight="bold">120°</text>
+                </svg>`
+            },
+            {
+                num: 23,
+                chapter: "หมวดที่ 3: กลศาสตร์ของระบบอนุภาคและวัตถุแข็งเกร็ง",
+                question: "แผ่นดิสก์รัศมี $0.4\\text{ m}$ หมุนด้วยความเร็วเชิงมุม $15\\text{ rad/s}$ อัตราเร็วเชิงเส้นของจุดที่ขอบแผ่นดิสก์เท่ากับกี่เมตรต่อวินาที",
+                options: [
+                    "3.75 m/s",
+                    "6.0 m/s",
+                    "12.0 m/s",
+                    "37.5 m/s"
+                ],
+                correct: 1,
+                explanation: "$v = r \\omega = 0.4 \\times 15 = 6.0\\text{ m/s}$",
+                svg: `<svg viewBox="0 0 180 150" class="w-48 h-36">
+                    <circle cx="90" cy="75" r="45" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+                    <circle cx="90" cy="75" r="4" fill="#1e293b"/>
+                    <line x1="90" y1="75" x2="135" y2="75" stroke="#64748b" stroke-width="1.5"/>
+                    <text x="100" y="70" fill="#475569" font-size="10">r = 0.4m</text>
+                    <line x1="135" y1="75" x2="135" y2="30" stroke="#059669" stroke-width="2.5" marker-end="url(#arrow-green)"/>
+                    <text x="140" y="45" fill="#059669" font-size="11" font-weight="bold">v = ?</text>
+                </svg>`
+            },
+            {
+                num: 24,
+                chapter: "หมวดที่ 3: กลศาสตร์ของระบบอนุภาคและวัตถุแข็งเกร็ง",
+                question: "ออกแรง $F = 40\\text{ N}$ ดึงที่ขอบล้อรัศมี $0.25\\text{ m}$ ในแนวตั้งฉากกับรัศมี ขนาดของทอร์ก ($\\tau$) ที่เกิดขึ้นรอบแกนหมุนเท่ากับกี่ N·m",
+                options: [
+                    "10 N·m",
+                    "20 N·m",
+                    "80 N·m",
+                    "160 N·m"
+                ],
+                correct: 0,
+                explanation: "$\\tau = r F = 0.25 \\times 40 = 10\\text{ N}\\cdot\\text{m}$",
+                svg: `<svg viewBox="0 0 180 150" class="w-48 h-36">
+                    <circle cx="80" cy="75" r="40" fill="none" stroke="#475569" stroke-width="3"/>
+                    <line x1="80" y1="75" x2="120" y2="75" stroke="#64748b" stroke-width="1.5"/>
+                    <line x1="120" y1="75" x2="120" y2="25" stroke="#dc2626" stroke-width="3" marker-end="url(#arrow-red)"/>
+                    <text x="125" y="40" fill="#dc2626" font-size="11" font-weight="bold">F = 40N</text>
+                </svg>`
+            },
+            {
+                num: 25,
+                chapter: "หมวดที่ 3: กลศาสตร์ของระบบอนุภาคและวัตถุแข็งเกร็ง",
+                question: "อนุภาคมวล $2\\text{ kg}$ สองก้อน อยู่ห่างจากแกนหมุนคนละ $0.5\\text{ m}$ โมเมนต์ความเฉื่อยรวม ($I = \\Sigma m r^2$) ของระบบรอบแกนหมุนนี้เท่ากับเท่าใด",
+                options: [
+                    "0.25 kg·m²",
+                    "0.5 kg·m²",
+                    "1.0 kg·m²",
+                    "2.0 kg·m²"
+                ],
+                correct: 1,
+                explanation: "$I = m_1 r_1^2 + m_2 r_2^2 = 2(0.5^2) + 2(0.5^2) = 0.25 + 0.25 = 0.5\\text{ kg}\\cdot\\text{m}^2$",
+                svg: `<svg viewBox="0 0 220 120" class="w-60 h-32">
+                    <line x1="110" y1="10" x2="110" y2="110" stroke="#ea580c" stroke-width="2" stroke-dasharray="4"/>
+                    <line x1="40" y1="60" x2="180" y2="60" stroke="#94a3b8" stroke-width="2"/>
+                    <circle cx="40" cy="60" r="10" fill="#3b82f6"/>
+                    <circle cx="180" cy="60" r="10" fill="#3b82f6"/>
+                    <text x="65" y="50" fill="#64748b" font-size="10">r = 0.5m</text>
+                    <text x="125" y="50" fill="#64748b" font-size="10">r = 0.5m</text>
+                </svg>`
+            },
+            {
+                num: 26,
+                chapter: "หมวดที่ 3: กลศาสตร์ของระบบอนุภาคและวัตถุแข็งเกร็ง",
+                question: "วัตถุหมุนมีโมเมนต์ความเฉื่อย $I = 3\\text{ kg}\\cdot\\text{m}^2$ หมุนด้วยความเร็วเชิงมุม $\\omega = 10\\text{ rad/s}$ พลังงานจลน์ของการหมุน ($K_{rot}$) มีค่ากี่จูล",
+                options: [
+                    "30 J",
+                    "150 J",
+                    "300 J",
+                    "450 J"
+                ],
+                correct: 1,
+                explanation: "$K_{rot} = \\frac{1}{2} I \\omega^2 = \\frac{1}{2}(3)(10^2) = 150\\text{ J}$",
+                svg: `<svg viewBox="0 0 180 140" class="w-48 h-36">
+                    <ellipse cx="90" cy="70" rx="50" ry="25" fill="#cbd5e1" stroke="#475569" stroke-width="2"/>
+                    <path d="M 60 55 A 35 15 0 0 1 120 55" fill="none" stroke="#ea580c" stroke-width="2" marker-end="url(#arrow-red)"/>
+                    <text x="65" y="115" fill="#475569" font-size="11">I = 3 kg·m², ω = 10 rad/s</text>
+                </svg>`
+            },
+            {
+                num: 27,
+                chapter: "หมวดที่ 3: กลศาสตร์ของระบบอนุภาคและวัตถุแข็งเกร็ง",
+                question: "วัตถุจะอยู่ในภาวะสมดุลสมบูรณ์ (Static Equilibrium) ได้ก็ต่อเมื่อเงื่อนไขใดเป็นจริง",
+                options: [
+                    "ΣF = 0 เท่านั้น",
+                    "Στ = 0 เท่านั้น",
+                    "ΣF = 0 และ Στ = 0",
+                    "ΣF = ma และ Στ = Iα"
+                ],
+                correct: 2,
+                explanation: "ภาวะสมดุลสมบูรณ์ต้องสมดุลต่อการเลื่อนที่ ($\\Sigma F = 0$) และสมดุลต่อการหมุน ($\\Sigma \\tau = 0$)",
+                svg: `<svg viewBox="0 0 200 120" class="w-56 h-32">
+                    <rect x="50" y="45" width="100" height="30" fill="#94a3b8" rx="3"/>
+                    <line x1="30" y1="60" x2="50" y2="60" stroke="#2563eb" stroke-width="2"/>
+                    <line x1="170" y1="60" x2="150" y2="60" stroke="#2563eb" stroke-width="2"/>
+                    <text x="70" y="65" fill="#fff" font-weight="bold" font-size="11">ΣF=0, Στ=0</text>
+                </svg>`
+            },
+            {
+                num: 28,
+                chapter: "หมวดที่ 3: กลศาสตร์ของระบบอนุภาคและวัตถุแข็งเกร็ง",
+                question: "ล้อเร่งความเร็วเชิงมุมจากหยุดนิ่งจนมีความเร็วเชิงมุม $20\\text{ rad/s}$ ในเวลา $4\\text{ วินาที}$ ความเร่งเชิงมุมเฉลี่ย ($\\alpha$) เท่ากับเท่าใด",
+                options: [
+                    "5 rad/s²",
+                    "10 rad/s²",
+                    "80 rad/s²",
+                    "100 rad/s²"
+                ],
+                correct: 0,
+                explanation: "$\\alpha = \\frac{\\Delta \\omega}{\\Delta t} = \\frac{20 - 0}{4} = 5\\text{ rad/s}^2$",
+                svg: `<svg viewBox="0 0 180 130" class="w-48 h-36">
+                    <circle cx="90" cy="65" r="35" fill="none" stroke="#2563eb" stroke-width="3"/>
+                    <text x="50" y="115" fill="#2563eb" font-size="11" font-weight="bold">α = ? (Δt = 4s)</text>
+                </svg>`
+            },
+            {
+                num: 29,
+                chapter: "หมวดที่ 3: กลศาสตร์ของระบบอนุภาคและวัตถุแข็งเกร็ง",
+                question: "ออกแรงทอร์กคงตัว $\\tau = 12\\text{ N}\\cdot\\text{m}$ ทำให้จานหมุนเป็นมุม $5\\text{ rad}$ งานที่ทำในการหมุนนี้เท่ากับกี่จูล",
+                options: [
+                    "2.4 J",
+                    "17 J",
+                    "60 J",
+                    "120 J"
+                ],
+                correct: 2,
+                explanation: "$W = \\tau \\theta = 12 \\times 5 = 60\\text{ J}$",
+                svg: `<svg viewBox="0 0 180 130" class="w-48 h-36">
+                    <circle cx="90" cy="65" r="35" fill="#f1f5f9" stroke="#059669" stroke-width="2.5"/>
+                    <text x="65" y="70" fill="#059669" font-weight="bold" font-size="11">W = τ·θ</text>
+                </svg>`
+            },
+            {
+                num: 30,
+                chapter: "หมวดที่ 3: กลศาสตร์ของระบบอนุภาคและวัตถุแข็งเกร็ง",
+                question: "นักฟิกเกอร์สเก็ตหมุนตัวโดยหดแขนเข้าหาตัว ทำให้โมเมนต์ความเฉื่อย ($I$) ลดลงครึ่งหนึ่ง ปริมาณใดต่อไปนี้จะเพิ่มขึ้นเป็น 2 เท่า (กำหนดไม่มีทอร์กภายนอก)",
+                options: [
+                    "โมเมนตัมเชิงมุม (L)",
+                    "ความเร็วเชิงมุม (ω)",
+                    "มวลของนักสเก็ต (m)",
+                    "ความเร่งเนื่องจากแรงโน้มถ่วง (g)"
+                ],
+                correct: 1,
+                explanation: "จากกฎอนุรักษ์โมเมนตัมเชิงมุม $L = I \\omega = \\text{คงที่}$ เมื่อ $I$ ลดลงครึ่งหนึ่ง ความเร็วเชิงมุม $\\omega$ จะเพิ่มขึ้นเป็น 2 เท่า",
+                svg: `<svg viewBox="0 0 200 140" class="w-56 h-36">
+                    <!-- Open Arms -->
+                    <line x1="30" y1="70" x2="90" y2="70" stroke="#ea580c" stroke-width="3"/>
+                    <circle cx="60" cy="40" r="10" fill="#ea580c"/>
+                    <text x="40" y="100" fill="#ea580c" font-size="10">แขนกาง (I มาก, ω น้อย)</text>
+                    <!-- Tucked Arms -->
+                    <circle cx="150" cy="40" r="10" fill="#059669"/>
+                    <line x1="140" y1="70" x2="160" y2="70" stroke="#059669" stroke-width="5"/>
+                    <text x="130" y="100" fill="#059669" font-size="10">หดแขน (I น้อย, ω มาก)</text>
+                </svg>`
+            }
+        ];
+
+        // DATA FOR ESSAY QUESTIONS WITH SVG DIAGRAMS
+        const essayQuestions = [
+            {
+                num: 1,
+                title: "ข้อ 1. เวกเตอร์และความเร่งของอนุภาค",
+                question: "อนุภาคมวล $m = 2\\text{ kg}$ ถูกแรงกระทำพร้อมกันสองแรงคือ $\\vec{F}_1 = 8\\hat{i} + 6\\hat{j}\\text{ N}$ และ $\\vec{F}_2 = 4\\hat{i} - 11\\hat{j}\\text{ N}$<br>ก) จงเขียนเวกเตอร์แรงลัพธ์ $\\vec{F}_{total}$ ในระบบพิกัดฉาก<br>ข) จงหาขนาดของเวกเตอร์ความเร่ง ($a$) ของอนุภาคนี้",
+                solution: "<b>วิธีทำ:</b><br>ก) $\\vec{F}_{total} = \\vec{F}_1 + \\vec{F}_2 = (8+4)\\hat{i} + (6-11)\\hat{j} = 12\\hat{i} - 5\\hat{j}\\text{ N}$<br>ข) ขนาดของแรงลัพธ์ $|\\vec{F}| = \\sqrt{12^2 + (-5)^2} = \\sqrt{144 + 25} = 13\\text{ N}$<br>จาก $F = ma \\Rightarrow a = \\frac{F}{m} = \\frac{13}{2} = 6.5\\text{ m/s}^2$",
+                svg: `<svg viewBox="0 0 220 130" class="w-60 h-32">
+                    <circle cx="60" cy="65" r="12" fill="#3b82f6"/>
+                    <line x1="60" y1="65" x2="130" y2="25" stroke="#2563eb" stroke-width="2" marker-end="url(#arrow-blue)"/>
+                    <line x1="60" y1="65" x2="90" y2="110" stroke="#dc2626" stroke-width="2" marker-end="url(#arrow-red)"/>
+                    <line x1="60" y1="65" x2="160" y2="90" stroke="#059669" stroke-width="3" stroke-dasharray="3" marker-end="url(#arrow-green)"/>
+                    <text x="110" y="105" fill="#059669" font-size="11" font-weight="bold">Ftotal = 12i - 5j</text>
+                </svg>`
+            },
+            {
+                num: 2,
+                title: "ข้อ 2. การเคลื่อนที่แนวตรง 2 ช่วง",
+                question: "รถยนต์เริ่มเคลื่อนที่จากจุดหยุดนิ่งด้วยความเร่งคงตัว $a = 2\\text{ m/s}^2$ เป็นเวลา $10\\text{ s}$ จากนั้นวิ่งต่อด้วยความเร็วคงตัวอีก $20\\text{ s}$ จงหาการกระจัดรวมทั้งหมดที่รถยนต์เคลื่อนที่ได้",
+                solution: "<b>วิธีทำ:</b><br><u>ช่วงที่ 1:</u> $v_1 = u + at = 0 + 2(10) = 20\\text{ m/s}$, $s_1 = \\frac{1}{2}at^2 = \\frac{1}{2}(2)(10^2) = 100\\text{ m}$<br><u>ช่วงที่ 2:</u> ความเร็วคงตัว $v = 20\\text{ m/s}$ เป็นเวลา $20\\text{ s} \\Rightarrow s_2 = vt = 20 \\times 20 = 400\\text{ m}$<br><b>การกระจัดรวม:</b> $s_{total} = s_1 + s_2 = 100 + 400 = 500\\text{ m}$",
+                svg: `<svg viewBox="0 0 240 120" class="w-64 h-32">
+                    <line x1="20" y1="80" x2="220" y2="80" stroke="#94a3b8" stroke-width="2"/>
+                    <text x="30" y="70" fill="#2563eb" font-size="10">s1 = 100m (ความเร่ง)</text>
+                    <text x="140" y="70" fill="#059669" font-size="10">s2 = 400m (ความเร็วคงตัว)</text>
+                </svg>`
+            },
+            {
+                num: 3,
+                title: "ข้อ 3. การโยนวัตถุในแนวดิ่ง",
+                question: "โยนก้อนหินขึ้นตรงๆ จากหน้าผาด้วยความเร็วต้น $u = 20\\text{ m/s}$ ถ้าหน้าผาอยู่สูงจากพื้นดิน $60\\text{ m}$ จงหาเวลาทั้งหมดที่ก้อนหินใช้จนกระทั่งตกถึงพื้นดินด้านล่าง ($g = 10\\text{ m/s}^2$)",
+                solution: "<b>วิธีทำ:</b><br>ให้ทิศขึ้นเป็นบวก: $u = +20\\text{ m/s}$, $g = -10\\text{ m/s}^2$, $s = -60\\text{ m}$<br>จาก $s = ut + \\frac{1}{2}gt^2 \\Rightarrow -60 = 20t - 5t^2 \\Rightarrow 5t^2 - 20t - 60 = 0$<br>หาร 5 ตลอด: $t^2 - 4t - 12 = 0 \\Rightarrow (t - 6)(t + 2) = 0 \\Rightarrow t = 6\\text{ วินาที}$",
+                svg: `<svg viewBox="0 0 200 160" class="w-56 h-40">
+                    <path d="M 20 60 L 60 60 L 60 150" stroke="#475569" stroke-width="2"/>
+                    <path d="M 60 60 Q 60 20 70 20 Q 80 20 80 150" stroke="#ea580c" stroke-width="2" stroke-dasharray="3" fill="none"/>
+                    <text x="10" y="100" fill="#64748b" font-size="11">60 m</text>
+                </svg>`
+            },
+            {
+                num: 4,
+                title: "ข้อ 4. การเคลื่อนที่แบบโพรเจกไทล์แนวระดับ",
+                question: "ยิงกระสุนปืนในแนวระดับด้วยความเร็ว $u = 100\\text{ m/s}$ ออกจากเป้าที่ตั้งบนตึกสูง $80\\text{ m}$<br>ก) จงหาเวลาที่กระสุนตกลงถึงพื้นดิน<br>ข) จงหาระยะไกลตามแนวระดับ ($s_x$) ที่กระสุนไปได้",
+                solution: "<b>วิธีทำ:</b><br>ก) แนวตั้ง: $s_y = \\frac{1}{2}gt^2 \\Rightarrow 80 = 5t^2 \\Rightarrow t^2 = 16 \\Rightarrow t = 4\\text{ s}$<br>ข) แนวนอน: $s_x = u_x t = 100 \\times 4 = 400\\text{ m}$",
+                svg: `<svg viewBox="0 0 240 140" class="w-64 h-36">
+                    <rect x="20" y="40" width="40" height="90" fill="#94a3b8"/>
+                    <path d="M 60 40 Q 140 40 180 130" stroke="#dc2626" stroke-width="2" stroke-dasharray="3" fill="none"/>
+                    <text x="100" y="125" fill="#dc2626" font-weight="bold" font-size="11">Sx = 400m</text>
+                </svg>`
+            },
+            {
+                num: 5,
+                title: "ข้อ 5. สมการการเคลื่อนที่และการกระจัด",
+                question: "อนุภาคเคลื่อนที่ตามสมการการกระจัด $s(t) = 2t^2 + 3t + 5$ (เมื่อ $s$ มีหน่วยเป็นเมตร และ $t$ มีหน่วยเป็นวินาที)<br>ก) จงหาความเร็วต้น ($u$) ที่เวลา $t = 0$<br>ข) จงหาความเร่ง ($a$) ของอนุภาคนี้",
+                solution: "<b>วิธีทำ:</b><br>จาก $s(t) = 2t^2 + 3t + 5$ เทียบกับสมการ $s = \\frac{1}{2}at^2 + ut + s_0$<br>ก) ความเร็วต้น $u = 3\\text{ m/s}$<br>ข) สัมประสิทธิ์หน้า $t^2$ คือ $\\frac{1}{2}a = 2 \\Rightarrow a = 4\\text{ m/s}^2$",
+                svg: `<svg viewBox="0 0 200 120" class="w-56 h-32">
+                    <path d="M 30 90 Q 100 80 170 20" stroke="#2563eb" stroke-width="2.5" fill="none"/>
+                    <text x="40" y="40" fill="#2563eb" font-size="11">s(t) = 2t² + 3t + 5</text>
+                </svg>`
+            },
+            {
+                num: 6,
+                title: "ข้อ 6. งานจากแรงคงที่และแรงเสียดทาน",
+                question: "ออกแรง $F = 50\\text{ N}$ ดึงกล่องมวล $10\\text{ kg}$ บนพื้นระดับทำมุม $37^\\circ$ กับแนวระดับ เป็นระยะทาง $10\\text{ m}$ ถ้าพื้นมีแรงเสียดทานต้านการเคลื่อนที่ $f = 10\\text{ N}$ จงหางานลัพธ์ ($W_{net}$) ที่ทำต่อกล่อง (กำหนด $\\cos 37^\\circ = 0.8$)",
+                solution: "<b>วิธีทำ:</b><br>งานจากแรงดึง: $W_F = F s \\cos 37^\\circ = 50 \\times 10 \\times 0.8 = 400\\text{ J}$<br>งานจากแรงเสียดทาน: $W_f = -f s = -10 \\times 10 = -100\\text{ J}$<br><b>งานลัพธ์:</b> $W_{net} = W_F + W_f = 400 - 100 = 300\\text{ J}$",
+                svg: `<svg viewBox="0 0 240 130" class="w-64 h-36">
+                    <line x1="20" y1="95" x2="220" y2="95" stroke="#94a3b8" stroke-width="2"/>
+                    <rect x="70" y="55" width="45" height="40" fill="#3b82f6" rx="3"/>
+                    <line x1="115" y1="75" x2="165" y2="35" stroke="#dc2626" stroke-width="3.5" marker-end="url(#arrow-red)"/>
+                    <line x1="70" y1="85" x2="30" y2="85" stroke="#ea580c" stroke-width="2.5" marker-end="url(#arrow-orange)"/>
+                    <text x="25" y="75" fill="#ea580c" font-size="10">f = 10N</text>
+                    <text x="145" y="30" fill="#dc2626" font-size="10" font-weight="bold">F = 50N</text>
+                </svg>`
+            },
+            {
+                num: 7,
+                title: "ข้อ 7. กฎการอนุรักษ์พลังงานกล",
+                question: "ปล่อยวัตถุมวล $m = 2\\text{ kg}$ ไถลลงจากยอดรางโค้งไร้ความเสียดทานซึ่งสูง $h = 5\\text{ m}$ จากพื้น จงหาความเร็วของวัตถุเมื่อไถลมาถึงจุดต่ำสุดของราง ($g = 10\\text{ m/s}^2$)",
+                solution: "<b>วิธีทำ:</b><br>อนุรักษ์พลังงานกล: $E_{บน} = E_{ล่าง} \\Rightarrow mgh = \\frac{1}{2}mv^2$<br>$v = \\sqrt{2gh} = \\sqrt{2 \\times 10 \\times 5} = \\sqrt{100} = 10\\text{ m/s}$",
+                svg: `<svg viewBox="0 0 220 140" class="w-60 h-36">
+                    <path d="M 40 30 Q 40 110 160 110 L 200 110" stroke="#475569" stroke-width="3" fill="none"/>
+                    <circle cx="40" cy="30" r="8" fill="#ef4444"/>
+                    <circle cx="160" cy="110" r="8" fill="#ef4444"/>
+                    <text x="170" y="100" fill="#059669" font-weight="bold" font-size="11">v = 10 m/s</text>
+                </svg>`
+            },
+            {
+                num: 8,
+                title: "ข้อ 8. กำลังของเครื่องจักร",
+                question: "ปั๊มน้ำเครื่องหนึ่งสามารถสูบน้ำมวล $600\\text{ kg}$ ขึ้นจากบ่อลึก $10\\text{ m}$ ได้ในเวลา $1\\text{ นาที}$ จงคำนวณกำลังของปั๊มน้ำนี้ในหน่วยกิโลวัตต์ (kW) ($g = 10\\text{ m/s}^2$)",
+                solution: "<b>วิธีทำ:</b><br>งาน $W = mgh = 600 \\times 10 \\times 10 = 60,000\\text{ J}$<br>เวลา $t = 1\\text{ min} = 60\\text{ s}$<br>กำลัง $P = \\frac{W}{t} = \\frac{60,000}{60} = 1,000\\text{ W} = 1\\text{ kW}$",
+                svg: `<svg viewBox="0 0 200 140" class="w-56 h-36">
+                    <rect x="70" y="20" width="60" height="40" fill="#0284c7" rx="4"/>
+                    <line x1="100" y1="60" x2="100" y2="120" stroke="#0284c7" stroke-width="4"/>
+                    <text x="110" y="90" fill="#475569" font-size="11">h = 10m</text>
+                </svg>`
+            },
+            {
+                num: 9,
+                title: "ข้อ 9. การชนแบบยืดหยุ่นใน 1 มิติ",
+                question: "วัตถุ A มวล $m_1 = 2\\text{ kg}$ ความเร็ว $u_1 = 10\\text{ m/s}$ ชนแบบยืดหยุ่นกับวัตถุ B มวล $m_2 = 3\\text{ kg}$ ซึ่งหยุดนิ่ง ($u_2 = 0$)<br>จงคำนวณหาความเร็วหลังชนของวัตถุ A ($v_1$) และวัตถุ B ($v_2$)",
+                solution: "<b>วิธีทำ:</b><br>สูตรการชนแบบยืดหยุ่น ($u_2 = 0$):<br>$v_1 = \\left(\\frac{m_1 - m_2}{m_1 + m_2}\\right) u_1 = \\left(\\frac{2 - 3}{5}\\right)(10) = -2\\text{ m/s}$<br>$v_2 = \\left(\\frac{2m_1}{m_1 + m_2}\\right) u_1 = \\left(\\frac{4}{5}\\right)(10) = 8\\text{ m/s}$",
+                svg: `<svg viewBox="0 0 240 120" class="w-64 h-32">
+                    <circle cx="50" cy="60" r="14" fill="#3b82f6"/>
+                    <circle cx="130" cy="60" r="18" fill="#64748b"/>
+                    <text x="42" y="64" fill="#fff" font-size="10">2kg</text>
+                    <text x="120" y="64" fill="#fff" font-size="10">3kg</text>
+                </svg>`
+            },
+            {
+                num: 10,
+                title: "ข้อ 10. การดลและพลังงานจลน์ที่สูญเสีย",
+                question: "ยิงลูกปืนมวล $m = 0.02\\text{ kg}$ ความเร็ว $400\\text{ m/s}$ เข้าฝังในท่อนไม้ มวล $M = 3.98\\text{ kg}$ ที่แขวนหยุดนิ่งไว้<br>ก) จงหาความเร็วของท่อนไม้พร้อมลูกปืนทันทีหลังชน<br>ข) จงหาการสูญเสียพลังงานจลน์จากการชนนี้",
+                solution: "<b>วิธีทำ:</b><br>ก) อนุรักษ์โมเมนตัม: $m u = (m + M)V \\Rightarrow (0.02)(400) = (0.02 + 3.98)V \\Rightarrow 8 = 4V \\Rightarrow V = 2\\text{ m/s}$<br>ข) $E_{k1} = \\frac{1}{2}(0.02)(400^2) = 1,600\\text{ J}$, $E_{k2} = \\frac{1}{2}(4)(2^2) = 8\\text{ J}$<br>สูญเสียพลังงาน $\\Delta E_k = 1,600 - 8 = 1,592\\text{ J}$",
+                svg: `<svg viewBox="0 0 220 140" class="w-60 h-36">
+                    <line x1="110" y1="10" x2="110" y2="50" stroke="#64748b" stroke-width="2"/>
+                    <rect x="90" y="50" width="40" height="50" fill="#78350f" rx="3"/>
+                    <line x1="20" y1="75" x2="70" y2="75" stroke="#dc2626" stroke-width="2" marker-end="url(#arrow-red)"/>
+                    <text x="20" y="65" fill="#dc2626" font-size="10">0.02kg (400m/s)</text>
+                </svg>`
+            },
+            {
+                num: 11,
+                title: "ข้อ 11. จุดศูนย์กลางมวลใน 2 มิติ",
+                question: "ระบบอนุภาค 3 ก้อนวางในระนาบ XY ดังนี้: $m_1 = 1\\text{ kg}$ ที่ $(0,0)$, $m_2 = 2\\text{ kg}$ ที่ $(3,0)$, และ $m_3 = 3\\text{ kg}$ ที่ $(0,4)$ จงหาพิกัดจุดศูนย์กลางมวล ($X_{cm}, Y_{cm}$) ของระบบ",
+                solution: "<b>วิธีทำ:</b><br>มวลรวม $M = 1 + 2 + 3 = 6\\text{ kg}$<br>$X_{cm} = \\frac{1(0) + 2(3) + 3(0)}{6} = \\frac{6}{6} = 1.0\\text{ m}$<br>$Y_{cm} = \\frac{1(0) + 2(0) + 3(4)}{6} = \\frac{12}{6} = 2.0\\text{ m}$<br><b>พิกัดจุดศูนย์กลางมวลคือ (1.0, 2.0) m</b>",
+                svg: `<svg viewBox="0 0 200 150" class="w-56 h-40">
+                    <line x1="30" y1="120" x2="180" y2="120" stroke="#64748b" stroke-width="2"/>
+                    <line x1="30" y1="120" x2="30" y2="20" stroke="#64748b" stroke-width="2"/>
+                    <circle cx="30" cy="120" r="7" fill="#3b82f6"/>
+                    <circle cx="120" cy="120" r="9" fill="#3b82f6"/>
+                    <circle cx="30" cy="40" r="11" fill="#3b82f6"/>
+                    <circle cx="60" cy="80" r="5" fill="#ef4444"/>
+                    <text x="70" y="85" fill="#ef4444" font-weight="bold" font-size="11">CM (1, 2)</text>
+                </svg>`
+            },
+            {
+                num: 12,
+                title: "ข้อ 12. การคำนวณโมเมนต์ความเฉื่อย",
+                question: "มวลจุด 4 ก้อน ก้อนละ $m = 0.5\\text{ kg}$ วางอยู่ที่มุมทั้งสี่ของรูปสี่เหลี่ยมจัตุรัสที่มีความยาวด้านละ $2\\text{ m}$ จงหาโมเมนต์ความเฉื่อย ($I$) ของระบบรอบแกนหมุนที่ผ่านจุดศูนย์กลางสี่เหลี่ยมและตั้งฉากกับระนาบสี่เหลี่ยม",
+                solution: "<b>วิธีทำ:</b><br>ระยะห่างจากจุดศูนย์กลางไปยังแต่ละมุม $r = \\sqrt{1^2 + 1^2} = \\sqrt{2}\\text{ m}$<br>$I = \\Sigma m r^2 = 4 \\times [0.5 \\times (\\sqrt{2})^2] = 4 \\times [0.5 \\times 2] = 4\\text{ kg}\\cdot\\text{m}^2$",
+                svg: `<svg viewBox="0 0 180 150" class="w-48 h-36">
+                    <rect x="40" y="30" width="80" height="80" stroke="#64748b" stroke-width="2" fill="none"/>
+                    <circle cx="40" cy="30" r="6" fill="#3b82f6"/>
+                    <circle cx="120" cy="30" r="6" fill="#3b82f6"/>
+                    <circle cx="40" cy="110" r="6" fill="#3b82f6"/>
+                    <circle cx="120" cy="110" r="6" fill="#3b82f6"/>
+                    <circle cx="80" cy="70" r="4" fill="#ea580c"/>
+                </svg>`
+            },
+            {
+                num: 13,
+                title: "ข้อ 13. ความเร่งเชิงมุมและทอร์ก",
+                question: "วงล้อมีโมเมนต์ความเฉื่อย $I = 4\\text{ kg}\\cdot\\text{m}^2$ ถูกกระทำด้วยทอร์กคงตัว $\\tau = 20\\text{ N}\\cdot\\text{m}$ เป็นเวลา $3\\text{ s}$ จากหยุดนิ่ง<br>ก) จงหาความเร่งเชิงมุม ($\\alpha$) ของวงล้อ<br>ข) จงหาความเร็วเชิงมุม ($\\omega$) เมื่อเวลาผ่านไป $3\\text{ s}$",
+                solution: "<b>วิธีทำ:</b><br>ก) จาก $\\tau = I \\alpha \\Rightarrow \\alpha = \\frac{\\tau}{I} = \\frac{20}{4} = 5\\text{ rad/s}^2$<br>ข) จาก $\\omega = \\omega_0 + \\alpha t = 0 + (5)(3) = 15\\text{ rad/s}$",
+                svg: `<svg viewBox="0 0 180 140" class="w-48 h-36">
+                    <circle cx="90" cy="70" r="40" fill="none" stroke="#2563eb" stroke-width="3"/>
+                    <text x="65" y="75" fill="#2563eb" font-weight="bold" font-size="11">τ = 20 N·m</text>
+                </svg>`
+            },
+            {
+                num: 14,
+                title: "ข้อ 14. สมดุลกลของคานรองรับ",
+                question: "คานสม่ำเสมอยาว $6\\text{ m}$ มวล $20\\text{ kg}$ วางตัวในแนวระดับ โดยมีจุดหมุนลื่นอยู่ที่ปลายซ้ายสุด ($x=0$) และมีเชือกผูกพยุงไว้ที่ปลายขวาสุด ($x=6\\text{ m}$) ถ้ามีวัตถุมวล $30\\text{ kg}$ แขวนไว้ที่ตำแหน่ง $x=2\\text{ m}$ จงหาแรงตึงเชือก ($T$) ที่ปลายขวา ($g = 10\\text{ m/s}^2$)",
+                solution: "<b>วิธีทำ:</b><br>คิดทอร์กรอบจุดหมุนปลายซ้าย ($x=0$):<br>น้ำหนักคาน $W_{คาน} = 200\\text{ N}$ ที่ $x=3\\text{ m}$, น้ำหนักวัตถุ $W_{วัตถุ} = 300\\text{ N}$ ที่ $x=2\\text{ m}$<br>$\\Sigma \\tau = 0 \\Rightarrow \\tau_{ทวน} = \\tau_{ตาม}$<br>$T \\times 6 = (200 \\times 3) + (300 \\times 2) = 600 + 600 = 1,200 \\Rightarrow T = 200\\text{ N}$",
+                svg: `<svg viewBox="0 0 240 130" class="w-64 h-36">
+                    <rect x="30" y="60" width="180" height="12" fill="#64748b"/>
+                    <polygon points="30,72 25,85 35,85" fill="#1e293b"/>
+                    <line x1="210" y1="60" x2="210" y2="20" stroke="#dc2626" stroke-width="2.5" marker-end="url(#arrow-red)"/>
+                    <text x="200" y="15" fill="#dc2626" font-size="10" font-weight="bold">T = ?</text>
+                    <line x1="90" y1="72" x2="90" y2="105" stroke="#2563eb" stroke-width="2" marker-end="url(#arrow-blue)"/>
+                    <text x="75" y="118" fill="#2563eb" font-size="10">300N (x=2)</text>
+                </svg>`
+            },
+            {
+                num: 15,
+                title: "ข้อ 15. กฎการอนุรักษ์โมเมนตัมเชิงมุม",
+                question: "จานหมุนเรียบมีโมเมนต์ความเฉื่อย $I_1 = 2\\text{ kg}\\cdot\\text{m}^2$ กำลังหมุนด้วยความเร็วเชิงมุม $\\omega_1 = 30\\text{ rad/s}$ เมื่อทิ้งมวลจุดลงไปบนจานที่ระยะรัศมี จนทำให้โมเมนต์ความเฉื่อยรวมเพิ่มขึ้นเป็น $I_2 = 5\\text{ kg}\\cdot\\text{m}^2$ จงหาความเร็วเชิงมุมใหม่ ($\\omega_2$) ของจานหมุน",
+                solution: "<b>วิธีทำ:</b><br>จากกฎอนุรักษ์โมเมนตัมเชิงมุม: $L_1 = L_2 \\Rightarrow I_1 \\omega_1 = I_2 \\omega_2$<br>$(2)(30) = (5) \\omega_2 \\Rightarrow 60 = 5 \\omega_2 \\Rightarrow \\omega_2 = 12\\text{ rad/s}$",
+                svg: `<svg viewBox="0 0 220 130" class="w-60 h-32">
+                    <ellipse cx="60" cy="65" rx="35" ry="18" fill="#cbd5e1" stroke="#2563eb"/>
+                    <text x="35" y="100" fill="#2563eb" font-size="10">I1=2, ω1=30</text>
+                    <ellipse cx="160" cy="65" rx="35" ry="18" fill="#94a3b8" stroke="#059669"/>
+                    <circle cx="160" cy="55" r="5" fill="#ef4444"/>
+                    <text x="135" y="100" fill="#059669" font-size="10">I2=5, ω2=?</text>
+                </svg>`
+            }
+        ];
+
+        // RENDER MULTIPLE CHOICE QUESTIONS
+        function renderMC() {
+            const container = document.getElementById('mc-questions-container');
+            let currentChapter = "";
+
+            mcQuestions.forEach((q, index) => {
+                if (q.chapter !== currentChapter) {
+                    currentChapter = q.chapter;
+                    const chapterHeader = document.createElement('div');
+                    chapterHeader.className = "bg-slate-800 text-white font-bold px-4 py-2.5 rounded-lg shadow-sm text-base mt-6";
+                    chapterHeader.textContent = currentChapter;
+                    container.appendChild(chapterHeader);
+                }
+
+                const card = document.createElement('div');
+                card.className = "bg-white p-5 rounded-xl border border-slate-200 shadow-sm space-y-4";
+                
+                let optionsHTML = "";
+                q.options.forEach((opt, optIdx) => {
+                    const letters = ["ก", "ข", "ค", "ง"];
+                    optionsHTML += `
+                        <label class="flex items-center gap-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition option-label" data-q="${index}" data-opt="${optIdx}">
+                            <input type="radio" name="q_${index}" value="${optIdx}" onchange="checkAnswer(${index}, ${optIdx})" class="w-4 h-4 text-indigo-600">
+                            <span class="font-semibold text-slate-700">${letters[optIdx]}.</span>
+                            <span class="text-slate-800">${opt}</span>
+                        </label>
+                    `;
+                });
+
+                card.innerHTML = `
+                    <div class="flex flex-col md:flex-row gap-6 items-start">
+                        <div class="flex-1 space-y-3">
+                            <h3 class="font-semibold text-slate-900 text-base leading-relaxed">
+                                <span class="bg-indigo-100 text-indigo-800 px-2.5 py-1 rounded-md text-sm font-bold mr-2">ข้อ ${q.num}</span>
+                                ${q.question}
+                            </h3>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-2">
+                                ${optionsHTML}
+                            </div>
+                            <div id="feedback_${index}" class="hidden p-3 rounded-lg text-sm mt-3"></div>
+                        </div>
+                        <div class="svg-container w-full md:w-auto flex-shrink-0">
+                            ${q.svg}
+                        </div>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        // RENDER ESSAY QUESTIONS
+        function renderEssay() {
+            const container = document.getElementById('essay-questions-container');
+
+            essayQuestions.forEach((eq) => {
+                const card = document.createElement('div');
+                card.className = "bg-white p-5 rounded-xl border border-slate-200 shadow-sm space-y-4";
+
+                card.innerHTML = `
+                    <div class="flex flex-col md:flex-row gap-6 items-start">
+                        <div class="flex-1 space-y-3">
+                            <h3 class="font-bold text-slate-900 text-base border-b pb-2 text-indigo-900">
+                                ${eq.title}
+                            </h3>
+                            <p class="text-slate-800 leading-relaxed">${eq.question}</p>
+                            
+                            <div class="border-2 border-dashed border-slate-200 rounded-lg p-4 bg-slate-50 min-h-[100px] text-slate-400 text-sm italic">
+                                [พื้นที่แสดงวิธีทำสำหรับนักเรียน]
+                            </div>
+
+                            <button onclick="toggleSolution(${eq.num})" class="no-print bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-semibold px-4 py-2 rounded-lg text-sm transition flex items-center gap-2">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
+                                ดูเฉลยวิธีทำอย่างละเอียด
+                            </button>
+
+                            <div id="solution_${eq.num}" class="hidden bg-emerald-50 border border-emerald-200 p-4 rounded-lg text-emerald-950 text-sm leading-relaxed">
+                                ${eq.solution}
+                            </div>
+                        </div>
+
+                        <div class="svg-container w-full md:w-auto flex-shrink-0">
+                            ${eq.svg}
+                        </div>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        // INTERACTIVE ANSWER CHECKING LOGIC
+        const userAnswers = {};
+
+       function checkAnswer(qIndex, selectedOpt) {
+    userAnswers[qIndex] = selectedOpt;
+    const q = mcQuestions[qIndex];
+    const feedbackDiv = document.getElementById(`feedback_${qIndex}`);
+    
+    feedbackDiv.classList.remove('hidden', 'bg-red-50', 'text-red-800', 'bg-green-50', 'text-green-800');
+    
+    if (selectedOpt === q.correct) {
+        feedbackDiv.classList.add('bg-green-50', 'text-green-800', 'border', 'border-green-200');
+        feedbackDiv.innerHTML = `<strong>✓ ถูกต้อง!</strong> ${q.explanation}`;
+    } else {
+        feedbackDiv.classList.add('bg-red-50', 'text-red-800', 'border', 'border-red-200');
+        feedbackDiv.innerHTML = `<strong>✕ ยังไม่ถูกต้อง</strong> ${q.explanation}`;
+    }
+
+    updateScore();
+    
+    // เพิ่มบรรทัดด้านล่างนี้ เพื่อสั่งเรนเดอร์สมการใหม่เฉพาะในกรอบเฉลย
+    if (window.MathJax) {
+        MathJax.typesetPromise([feedbackDiv]);
+    }
+        }
+
+        function updateScore() {
+            let score = 0;
+            mcQuestions.forEach((q, idx) => {
+                if (userAnswers[idx] === q.correct) {
+                    score++;
+                }
+            });
+            document.getElementById('score-display').textContent = score;
+        }
+
+        function toggleSolution(num) {
+            const sol = document.getElementById(`solution_${num}`);
+            sol.classList.toggle('hidden');
+        }
+
+        function switchTab(tab) {
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('border-indigo-600', 'text-indigo-600');
+                btn.classList.add('border-transparent', 'text-gray-500');
+            });
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.add('hidden');
+            });
+
+            document.getElementById(`tab-${tab}`).classList.add('border-indigo-600', 'text-indigo-600');
+            document.getElementById(`${tab}-content`).classList.remove('hidden');
+        }
+
+        // INITIALIZE ON LOAD
+       window.onload = () => {
+    renderMC();
+    renderEssay();
+    
+    // เพิ่มคำสั่งนี้เพื่อให้ MathJax ประมวลผลสมการหลังจากสร้าง DOM เสร็จแล้ว
+    if (window.MathJax) {
+        MathJax.typesetPromise();
+    }
+};
+    </script>
+</body>
+</html>
